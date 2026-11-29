@@ -1,0 +1,32 @@
+version: 1
+rules:
+  ownership:
+    owner_required: true
+    system_of_record_required: true
+    no_shared_write_model: true
+  distribution:
+    partition_key_required: true
+    avoid_monotonic_hot_key: true
+    cross_partition_queries_measured: true
+  consistency:
+    consistency_declared: true
+    idempotency_required: true
+    saga_or_outbox_for_cross_store: true
+  resilience:
+    rpo_rto_required: true
+    backup_restore_test_required: true
+    failover_runbook_required: true
+  security:
+    encryption_required: true
+    private_access_required: true
+    workload_identity_required: true
+    secrets_in_repository_forbidden: true
+  observability:
+    telemetry_required: true
+    replication_lag_monitored: true
+    saturation_and_slow_queries_monitored: true
+  cost:
+    retention_policy_required: true
+    read_replica_justified: true
+    multi_region_justified_by_slo: true
+

@@ -1,0 +1,51 @@
+version: 1
+workloads:
+  - name: learning
+    owner: platform-learning
+    system_of_record: postgresql
+    consistency: strong
+    partition_key: tenant_id
+    rpo_minutes: 5
+    rto_minutes: 30
+    encryption: customer_managed
+    private_access: true
+    workload_identity: true
+    backup_restore_tested: true
+    telemetry: true
+  - name: identity
+    owner: platform-security
+    system_of_record: managed_identity_provider
+    consistency: strong
+    partition_key: subject_id
+    rpo_minutes: 0
+    rto_minutes: 15
+    encryption: provider_managed
+    private_access: true
+    workload_identity: true
+    backup_restore_tested: true
+    telemetry: true
+  - name: notifications
+    owner: platform-communications
+    system_of_record: document_store
+    consistency: eventual
+    partition_key: tenant_id
+    rpo_minutes: 15
+    rto_minutes: 60
+    encryption: customer_managed
+    private_access: true
+    workload_identity: true
+    backup_restore_tested: true
+    telemetry: true
+  - name: reporting
+    owner: platform-analytics
+    system_of_record: materialized_view
+    consistency: eventual
+    partition_key: tenant_id
+    rpo_minutes: 60
+    rto_minutes: 120
+    encryption: customer_managed
+    private_access: true
+    workload_identity: true
+    backup_restore_tested: true
+    telemetry: true
+
