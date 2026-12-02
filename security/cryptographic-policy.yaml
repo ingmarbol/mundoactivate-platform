@@ -1,0 +1,30 @@
+version: 1
+rules:
+  identity:
+    static_cloud_credentials_forbidden: true
+    workload_identity_required: true
+    human_mfa_and_jit_required: true
+  keys:
+    envelope_encryption_required: true
+    separate_keys_by_environment: true
+    key_usage_separation_required: true
+    rotation_policy_required: true
+  secrets:
+    repository_secrets_forbidden: true
+    pipeline_long_lived_secrets_forbidden: true
+    runtime_injection_required: true
+    zero_downtime_rotation_required: true
+  pki:
+    certificate_expiry_monitoring_required: true
+    private_key_export_forbidden: true
+    trust_store_governed: true
+  operations:
+    audit_required: true
+    deletion_protection_required: true
+    break_glass_documented: true
+    compromise_runbook_required: true
+  supply_chain:
+    artifacts_signed: true
+    provenance_attested: true
+    verification_before_deploy: true
+
