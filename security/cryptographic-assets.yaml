@@ -1,0 +1,51 @@
+version: 1
+assets:
+  - name: platform-data-key
+    owner: platform-security
+    type: encryption_key
+    provider: aws_kms
+    purpose: envelope_encryption
+    workload_identity: true
+    least_privilege: true
+    rotation_days: 365
+    expiry_alert_days: 30
+    audit_enabled: true
+    private_endpoint: true
+    deletion_protection: true
+  - name: platform-signing-key
+    owner: platform-security
+    type: signing_key
+    provider: azure_key_vault
+    purpose: artifact_signing
+    workload_identity: true
+    least_privilege: true
+    rotation_days: 180
+    expiry_alert_days: 30
+    audit_enabled: true
+    private_endpoint: true
+    deletion_protection: true
+  - name: database-credential
+    owner: platform-data
+    type: secret
+    provider: managed_secret_store
+    purpose: legacy_database_access
+    workload_identity: true
+    least_privilege: true
+    rotation_days: 60
+    expiry_alert_days: 15
+    audit_enabled: true
+    private_endpoint: true
+    deletion_protection: true
+  - name: ingress-certificate
+    owner: platform-network
+    type: certificate
+    provider: managed_pki
+    purpose: tls_ingress
+    workload_identity: true
+    least_privilege: true
+    rotation_days: 90
+    expiry_alert_days: 21
+    audit_enabled: true
+    private_endpoint: true
+    deletion_protection: true
+
