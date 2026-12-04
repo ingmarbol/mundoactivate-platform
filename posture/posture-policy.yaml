@@ -1,0 +1,22 @@
+policy:
+  inventory_complete: true
+  owner_required: true
+  criticality_required: true
+  internet_exposure_reviewed: true
+  effective_permissions_analyzed: true
+  vulnerability_context_enabled: true
+  sensitive_data_context_enabled: true
+  attack_path_analysis_enabled: true
+  runtime_detection_enabled: true
+  centralized_findings_enabled: true
+  ticket_sla_enabled: true
+  exception_expiry_required: true
+  remediation_via_pull_request: true
+  automatic_remediation_requires_approval: true
+  evidence_retention_enabled: true
+  cost_budget_defined: true
+severity_sla_hours:
+  critical: 24
+  high: 72
+  medium: 336
+exception_max_days: 30
