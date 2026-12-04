@@ -1,0 +1,37 @@
+assets:
+  - id: aws-eks-learning
+    provider: aws
+    environment: production
+    owner: platform-team
+    criticality: high
+    internet_exposed: false
+    identity_attached: true
+    sensitive_data: false
+    runtime_monitoring: true
+  - id: aws-rds-courses
+    provider: aws
+    environment: production
+    owner: data-team
+    criticality: critical
+    internet_exposed: false
+    identity_attached: true
+    sensitive_data: true
+    runtime_monitoring: true
+  - id: azure-aks-reporting
+    provider: azure
+    environment: production
+    owner: platform-team
+    criticality: high
+    internet_exposed: false
+    identity_attached: true
+    sensitive_data: false
+    runtime_monitoring: true
+  - id: azure-sql-learning
+    provider: azure
+    environment: production
+    owner: data-team
+    criticality: critical
+    internet_exposed: false
+    identity_attached: true
+    sensitive_data: true
+    runtime_monitoring: true
