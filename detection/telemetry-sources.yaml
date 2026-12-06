@@ -1,0 +1,49 @@
+sources:
+  - id: aws-cloudtrail-management
+    provider: aws
+    environment: production
+    owner: security-platform
+    category: control-plane
+    normalized_schema: ocsf
+    retention_days: 180
+    health_monitoring: true
+  - id: eks-audit
+    provider: aws
+    environment: production
+    owner: platform-team
+    category: kubernetes-audit
+    normalized_schema: ocsf
+    retention_days: 90
+    health_monitoring: true
+  - id: azure-activity
+    provider: azure
+    environment: production
+    owner: security-platform
+    category: control-plane
+    normalized_schema: asim
+    retention_days: 180
+    health_monitoring: true
+  - id: aks-audit
+    provider: azure
+    environment: production
+    owner: platform-team
+    category: kubernetes-audit
+    normalized_schema: asim
+    retention_days: 90
+    health_monitoring: true
+  - id: github-audit
+    provider: github
+    environment: production
+    owner: devsecops-team
+    category: software-supply-chain
+    normalized_schema: internal
+    retention_days: 180
+    health_monitoring: true
+  - id: application-otel
+    provider: multicloud
+    environment: production
+    owner: application-team
+    category: application
+    normalized_schema: opentelemetry
+    retention_days: 30
+    health_monitoring: true

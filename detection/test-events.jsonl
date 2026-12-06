@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-05T20:01:00-05:00","source":"aws-cloudtrail-management","actor":"github-oidc-deployer","action":"deploy-application","resource":"eks/learning","outcome":"success","approved_change":true,"trace_id":"lab-trace-001"}
+{"timestamp":"2026-12-05T20:03:00-05:00","source":"azure-activity","actor":"platform-admin","action":"role-assignment-write","resource":"subscription/prod","outcome":"success","approved_change":false,"trace_id":"lab-trace-002"}
+{"timestamp":"2026-12-05T20:04:00-05:00","source":"aks-audit","actor":"platform-admin","action":"clusterrolebinding-create","resource":"cluster/aks-prod","outcome":"denied","approved_change":false,"trace_id":"lab-trace-003"}
