@@ -1,0 +1,48 @@
+rule:
+  id: DET-CLOUD-001
+  name: privileged-control-plane-change-without-approval
+  version: 1.0.0
+  owner: detection-engineering
+  status: test
+  severity: high
+  mitre_tactics:
+    - privilege-escalation
+    - defense-impairment
+  data_sources:
+    - aws-cloudtrail-management
+    - azure-activity
+    - eks-audit
+    - aks-audit
+  window_minutes: 15
+  threshold: 1
+  required_fields:
+    - timestamp
+    - source
+    - actor
+    - action
+    - resource
+    - outcome
+    - approved_change
+    - trace_id
+  detection:
+    actions:
+      - iam-policy-change
+      - role-assignment-write
+      - clusterrolebinding-create
+      - audit-logging-disable
+    require_success: true
+    require_unapproved: true
+  runbook: docs/runbooks/privileged-change.md
+  false_positive_guidance: Verify emergency change, approver, ticket and maintenance window.
+  tests:
+    true_positive_required: true
+    true_negative_required: true
+    schema_validation_required: true
+  quality_gates:
+    max_false_positive_rate_percent: 5
+    max_detection_latency_minutes: 10
+    review_days: 90
+  response:
+    automatic_containment: false
+    human_approval_required: true
+    preserve_evidence: true
