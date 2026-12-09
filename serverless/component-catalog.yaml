@@ -1,0 +1,33 @@
+components:
+  - id: aws-course-event-bus
+    provider: aws
+    type: event-bus
+    owner: platform-team
+    identity_model: resource-policy
+    private_delivery: true
+    encryption_at_rest: true
+    observability: true
+  - id: aws-course-projector
+    provider: aws
+    type: function
+    owner: application-team
+    identity_model: iam-role
+    private_delivery: true
+    encryption_at_rest: true
+    observability: true
+  - id: azure-course-topic
+    provider: azure
+    type: event-grid-topic
+    owner: platform-team
+    identity_model: managed-identity
+    private_delivery: true
+    encryption_at_rest: true
+    observability: true
+  - id: azure-course-projector
+    provider: azure
+    type: function
+    owner: application-team
+    identity_model: managed-identity
+    private_delivery: true
+    encryption_at_rest: true
+    observability: true
