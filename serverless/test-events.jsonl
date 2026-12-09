@@ -1,0 +1,3 @@
+{"id":"evt-course-001","type":"course.completed","source":"learning-api","subject":"course/secure-cloud","trace_id":"trace-001","valid":true,"poison":false}
+{"id":"evt-course-001","type":"course.completed","source":"learning-api","subject":"course/secure-cloud","trace_id":"trace-001","valid":true,"poison":false}
+{"id":"evt-course-002","type":"course.completed","source":"learning-api","subject":"course/unknown","trace_id":"trace-002","valid":false,"poison":true}
