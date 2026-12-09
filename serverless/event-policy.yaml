@@ -1,0 +1,21 @@
+policy:
+  event_contract: cloudevents-1.0
+  schema_validation: true
+  source_and_subject_validation: true
+  least_privilege: true
+  no_static_credentials: true
+  idempotency_required: true
+  ordering_not_assumed: true
+  max_retry_attempts: 10
+  event_ttl_minutes: 1440
+  dead_letter_required: true
+  replay_requires_approval: true
+  poison_event_quarantine: true
+  trace_context_required: true
+  structured_logging: true
+  payload_redaction: true
+  reserved_concurrency_defined: true
+  budget_alarm_defined: true
+  infrastructure_as_code: true
+  security_scanning: true
+  evidence_retention: true
