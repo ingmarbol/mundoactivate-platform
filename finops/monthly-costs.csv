@@ -1,0 +1,6 @@
+workload_id,direct_cost_usd,shared_cost_usd,business_units,allocated
+learning-api,1450,180,12500,true
+reporting-worker,920,120,6400,true
+observability-platform,650,0,24,true
+shared-network,420,0,3100,true
+unmapped-experiment,120,0,0,false

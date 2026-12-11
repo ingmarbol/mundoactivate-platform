@@ -1,0 +1,20 @@
+policy:
+  minimum_allocation_coverage_percent: 95
+  budgets_required: true
+  forecast_alerts_required: true
+  anomaly_detection_required: true
+  owner_and_cost_center_required: true
+  unit_economics_required: true
+  shared_cost_method_required: true
+  rightsizing_review_required: true
+  idle_resource_cleanup_required: true
+  commitment_requires_baseline: true
+  commitment_utilization_target_percent: 90
+  kubernetes_requests_limits_required: true
+  autoscaling_review_required: true
+  cost_estimate_in_pull_request: true
+  infrastructure_as_code: true
+  optimization_requires_security_slo_review: true
+  production_shutdown_requires_approval: true
+  evidence_retention_required: true
+  budget_variance_limit_percent: 10
