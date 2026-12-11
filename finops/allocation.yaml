@@ -1,0 +1,37 @@
+workloads:
+  - id: learning-api
+    provider: aws
+    environment: production
+    owner: application-team
+    cost_center: education
+    product: learning-platform
+    monthly_budget_usd: 1800
+    unit_metric: completed_course
+    allocation_method: direct
+  - id: reporting-worker
+    provider: azure
+    environment: production
+    owner: data-team
+    cost_center: analytics
+    product: learning-platform
+    monthly_budget_usd: 1200
+    unit_metric: report_generated
+    allocation_method: direct
+  - id: observability-platform
+    provider: multicloud
+    environment: shared
+    owner: platform-team
+    cost_center: platform
+    product: shared-services
+    monthly_budget_usd: 900
+    unit_metric: monitored_workload
+    allocation_method: usage-weighted
+  - id: shared-network
+    provider: multicloud
+    environment: shared
+    owner: network-team
+    cost_center: platform
+    product: shared-services
+    monthly_budget_usd: 600
+    unit_metric: gb_transferred
+    allocation_method: usage-weighted
