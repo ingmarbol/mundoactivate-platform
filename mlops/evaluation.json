@@ -1,0 +1,23 @@
+{
+  "model_name": "course-completion-risk",
+  "model_version": "1.0.0",
+  "accuracy": 0.87,
+  "recall": 0.83,
+  "demographic_parity_difference": 0.06,
+  "data_drift_score": 0.12,
+  "p95_latency_ms": 118,
+  "security_checks": {
+    "secret_scan": "pass",
+    "image_scan": "pass",
+    "dependency_scan": "pass",
+    "signature_verified": true
+  },
+  "deployment": {
+    "identity_mode": "managed",
+    "network_mode": "private",
+    "encryption": true,
+    "prediction_log_redaction": true,
+    "rollback_tested": true,
+    "high_impact_human_review": true
+  }
+}
