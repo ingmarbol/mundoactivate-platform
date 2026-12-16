@@ -1,0 +1,24 @@
+policy:
+  git_is_source_of_truth: true
+  pull_reconciliation_required: true
+  drift_detection_required: true
+  self_heal_required: true
+  pruning_required: true
+  allow_empty_forbidden: true
+  signed_commit_required: true
+  immutable_image_digest_required: true
+  branch_protection_required: true
+  pull_request_review_required: true
+  policy_admission_required: true
+  external_secrets_required: true
+  least_privilege_required: true
+  cluster_admin_for_workload_forbidden: true
+  progressive_delivery_required: true
+  production_approval_required: true
+  metric_analysis_required: true
+  rollback_required: true
+  evidence_retention_required: true
+  maximum_error_rate_percent: 1.0
+  maximum_p95_latency_ms: 300
+  minimum_success_rate_percent: 99.0
+  allowed_canary_steps_percent: [5, 20, 50, 100]
