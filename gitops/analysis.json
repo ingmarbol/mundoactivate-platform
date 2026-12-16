@@ -1,0 +1,16 @@
+{
+  "application": "learning-api",
+  "revision": "sha256:5aa4fc73a0c9ca10f7af74f1e647c2f260649ddc9f8dddc9ea13256bc9b5abf2",
+  "sync_status": "Synced",
+  "health_status": "Healthy",
+  "drift_detected": false,
+  "signature_verified": true,
+  "policy_checks": "pass",
+  "secret_scan": "pass",
+  "image_scan": "pass",
+  "canary_steps_percent": [5, 20, 50, 100],
+  "metrics": {"error_rate_percent": 0.35, "p95_latency_ms": 142, "success_rate_percent": 99.65},
+  "rollback_tested": true,
+  "production_approved": true,
+  "cleanup_verified": true
+}
