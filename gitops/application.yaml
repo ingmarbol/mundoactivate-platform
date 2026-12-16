@@ -1,0 +1,24 @@
+application:
+  name: learning-api
+  owner: platform-team
+  repository: https://github.com/ingmarbol/mundoactivate-platform
+  path: environments/production/learning-api
+  target_revision: main
+  destination_namespace: learning-prod
+  clusters: [eks-prod, aks-prod]
+  sync:
+    automated: true
+    self_heal: true
+    prune: true
+    allow_empty: false
+  security:
+    signed_commits_required: true
+    immutable_image_digest_required: true
+    least_privilege_service_account: true
+    policy_admission_required: true
+    secrets_externalized: true
+  promotion:
+    strategy: canary
+    manual_production_approval: true
+    rollback_enabled: true
+    audit_evidence_required: true
