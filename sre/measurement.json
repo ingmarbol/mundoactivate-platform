@@ -1,0 +1,19 @@
+{
+  "service": "learning-api",
+  "window_days": 30,
+  "availability_percent": 99.96,
+  "latency_compliance_percent": 99.35,
+  "p95_latency_ms": 168,
+  "remaining_error_budget_percent": 60.0,
+  "burn_rate_1h": 0.8,
+  "burn_rate_5m": 0.7,
+  "burn_rate_6h": 0.9,
+  "burn_rate_30m": 0.8,
+  "mttr_minutes": 22,
+  "canary_percent": 5,
+  "runbook_verified": true,
+  "rollback_tested": true,
+  "security_controls_enabled": true,
+  "incident_evidence_retained": true,
+  "cleanup_verified": true
+}
