@@ -1,0 +1,22 @@
+policy:
+  user_centric_sli_required: true
+  availability_slo_required: true
+  latency_slo_required: true
+  error_budget_required: true
+  multiwindow_burn_rate_required: true
+  page_runbook_required: true
+  owner_required: true
+  deploy_freeze_on_fast_burn_required: true
+  rollback_required: true
+  incident_evidence_required: true
+  postmortem_required_for_sev1_sev2: true
+  no_blame_required: true
+  chaos_requires_approval: true
+  production_automation_requires_guardrails: true
+  security_controls_must_remain_enabled: true
+  cost_visibility_required: true
+  maximum_fast_burn_rate: 14.4
+  maximum_slow_burn_rate: 6.0
+  minimum_remaining_error_budget_percent: 20.0
+  maximum_mttr_minutes: 45
+  required_canary_percent: 5

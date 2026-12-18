@@ -1,0 +1,14 @@
+service:
+  name: learning-api
+  owner: platform-sre
+  product: learning-platform
+  tier: critical
+  environments: [aws-eks-prod, azure-aks-prod]
+  slo_window_days: 30
+  availability_target_percent: 99.9
+  latency_target_percent: 99.0
+  latency_threshold_ms: 300
+  traffic_unit: valid_http_requests
+  runbook: docs/runbooks/learning-api-slo.md
+  rollback_revision: sha256:4f2cbd7b6b0403b0113f46bad68dc8fa3cc7cf05c1f9108bd593999314922a88
+  on_call_team: platform-sre
