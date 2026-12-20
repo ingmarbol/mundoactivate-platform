@@ -1,0 +1,31 @@
+experiment:
+  name: learning-api-pod-loss
+  service: learning-api
+  owner: platform-sre
+  environment: preproduction
+  platforms: [aws-eks, azure-aks]
+  hypothesis: "The API remains within SLO while one replica is unavailable"
+  steady_state:
+    availability_percent_min: 99.9
+    p95_latency_ms_max: 300
+    healthy_replicas_min: 2
+  fault:
+    type: kubernetes-pod-delete
+    selector_label: app=learning-api
+    percentage: 25
+    duration_seconds: 60
+  abort:
+    availability_percent_min: 99.0
+    p95_latency_ms_max: 600
+    error_budget_burn_rate_max: 6.0
+  recovery:
+    rto_seconds_max: 180
+    replicas_expected: 3
+  observability:
+    signals: [metrics, traces, logs, events]
+    correlation_label: chaos_session_49
+  approval:
+    required: true
+    change_ticket: CHG-LAB-0049
+  cleanup:
+    restore_and_verify: true
