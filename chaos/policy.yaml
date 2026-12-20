@@ -1,0 +1,20 @@
+policy:
+  non_production_first_required: true
+  hypothesis_required: true
+  user_centric_steady_state_required: true
+  bounded_blast_radius_required: true
+  explicit_approval_required: true
+  abort_conditions_required: true
+  monitoring_required: true
+  on_call_readiness_required: true
+  rollback_required: true
+  evidence_retention_required: true
+  cleanup_verification_required: true
+  security_controls_must_remain_enabled: true
+  secrets_in_manifests_forbidden: true
+  destructive_data_faults_forbidden: true
+  production_requires_separate_approval: true
+  maximum_fault_percentage: 25
+  maximum_duration_seconds: 120
+  maximum_rto_seconds: 300
+  minimum_replicas_expected: 3
