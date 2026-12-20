@@ -1,0 +1,16 @@
+{
+  "experiment": "learning-api-pod-loss",
+  "environment": "preproduction",
+  "approval_verified": true,
+  "monitoring_active": true,
+  "on_call_ready": true,
+  "availability_percent": 99.94,
+  "p95_latency_ms": 228,
+  "error_budget_burn_rate": 0.6,
+  "recovery_time_seconds": 74,
+  "replicas_after_recovery": 3,
+  "security_controls_enabled": true,
+  "rollback_verified": true,
+  "evidence_retained": true,
+  "cleanup_verified": true
+}
