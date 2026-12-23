@@ -1,0 +1,35 @@
+incident:
+  id: INC-LAB-0050
+  service: learning-api
+  owner: platform-sre
+  severity: SEV2
+  environment: preproduction
+  clouds: [aws, azure]
+  trigger: slo-fast-burn
+  user_impact: "Elevated latency for course API requests"
+  roles:
+    incident_commander: assigned
+    operations_lead: assigned
+    communications_lead: assigned
+    scribe: assigned
+  objectives:
+    mtta_minutes_max: 5
+    mitigation_minutes_max: 30
+    recovery_minutes_max: 60
+  communication:
+    internal_update_minutes: 15
+    external_update_required: false
+  automation:
+    mode: guarded
+    action: pause-rollout
+    target: learning-api
+    approval_required: true
+    rollback_revision: sha256:4f2cbd7b6b0403b0113f46bad68dc8fa3cc7cf05c1f9108bd593999314922a88
+    max_attempts: 1
+  evidence:
+    preserve_timeline: true
+    preserve_metrics_traces_logs: true
+  closure:
+    verify_slo: true
+    verify_security_controls: true
+    postmortem_required: true
