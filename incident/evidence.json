@@ -1,0 +1,17 @@
+{
+  "incident_id": "INC-LAB-0050",
+  "acknowledged_minutes": 3,
+  "mitigated_minutes": 18,
+  "recovered_minutes": 42,
+  "roles_assigned": true,
+  "communication_updates_sent": true,
+  "automation_approved": true,
+  "automation_attempts": 1,
+  "rollback_verified": true,
+  "slo_recovered": true,
+  "security_controls_enabled": true,
+  "metrics_traces_logs_retained": true,
+  "timeline_retained": true,
+  "postmortem_created": true,
+  "cleanup_verified": true
+}
