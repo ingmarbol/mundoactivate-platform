@@ -1,0 +1,24 @@
+policy:
+  incident_id_required: true
+  owner_required: true
+  severity_required: true
+  user_impact_required: true
+  roles_required: true
+  objectives_required: true
+  communication_cadence_required: true
+  bounded_automation_required: true
+  write_action_approval_required: true
+  immutable_rollback_required: true
+  observability_evidence_required: true
+  slo_verification_required: true
+  security_verification_required: true
+  postmortem_required: true
+  cleanup_required: true
+  security_controls_must_remain_enabled: true
+  destructive_actions_forbidden: true
+  allowed_automation_actions: [open-opsitem, collect-evidence, pause-rollout, bounded-scale, immutable-rollback]
+  maximum_automation_attempts: 2
+  maximum_internal_update_minutes: 30
+  maximum_mtta_minutes: 10
+  maximum_mitigation_minutes: 45
+  maximum_recovery_minutes: 90
