@@ -1,0 +1,16 @@
+service: catalog
+strategy: stable-tenant-percentage
+stages: [0, 1, 5, 25, 50, 100]
+observation_minutes: 10
+guardrails:
+  max_5xx_rate: 0.01
+  max_p95_latency_ms: 350
+  max_contract_failures: 0
+rollback:
+  automatic: true
+  target: legacy
+  manual_kill_switch: true
+  triggers:
+    - "5xx_rate > 1% for 3m"
+    - "p95_latency_ms > 350 for 5m"
+    - "contract_failures > 0"
