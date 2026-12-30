@@ -1,0 +1,36 @@
+name: Session 53 validation
+on:
+  pull_request:
+    paths:
+      - "sessions/session-53/**"
+      - ".github/workflows/session-53-validation.yml"
+  push:
+    branches: ["session-53-modernizacion-legacy"]
+    paths:
+      - "sessions/session-53/**"
+      - ".github/workflows/session-53-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile
+        run: python -m compileall -q sessions/session-53
+      - name: Unit and routing tests
+        run: python -m unittest discover -s sessions/session-53/tests -v
+      - name: Basic secret and forbidden-file guard
+        shell: bash
+        run: |
+          if find sessions/session-53 -type f \( -name '.env' -o -name '*.tfstate' -o -name '*.pem' -o -name '*.key' \) | grep -q .; then
+            echo "Forbidden file detected"
+            exit 1
+          fi
+          if grep -RniE '(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' sessions/session-53; then
+            echo "Potential credential material detected"
+            exit 1
+          fi
